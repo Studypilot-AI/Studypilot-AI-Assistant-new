@@ -1,0 +1,4471 @@
+/* =========================================================
+   STUDYPILOT AI
+   COMPLETE CSS — PHASE 1 TO PHASE 13
+   ========================================================= */
+
+
+/* =========================================================
+   01. ROOT VARIABLES
+   ========================================================= */
+
+:root {
+
+    --bg:
+        #f6f7f9;
+
+    --card:
+        #ffffff;
+
+    --card-soft:
+        #fafafa;
+
+    --text:
+        #17191c;
+
+    --text-light:
+        #555b63;
+
+    --muted:
+        #8b9199;
+
+    --border:
+        #e7e9ed;
+
+    --primary:
+        #111315;
+
+    --primary-soft:
+        #eceef1;
+
+    --success:
+        #238b57;
+
+    --success-soft:
+        #e8f7ef;
+
+    --warning:
+        #c57b08;
+
+    --warning-soft:
+        #fff4dc;
+
+    --danger:
+        #d34b4b;
+
+    --danger-soft:
+        #ffebeb;
+
+    --purple:
+        #7257d9;
+
+    --purple-soft:
+        #eeeaff;
+
+    --blue:
+        #3976d6;
+
+    --blue-soft:
+        #eaf2ff;
+
+    --radius:
+        12px;
+
+    --radius-small:
+        8px;
+
+    --shadow:
+        0 4px 18px rgba(0, 0, 0, 0.035);
+
+    --sidebar-width:
+        230px;
+
+    --topbar-height:
+        72px;
+
+    --transition:
+        180ms ease;
+
+}
+
+
+/* =========================================================
+   02. RESET
+   ========================================================= */
+
+* {
+
+    margin:
+        0;
+
+    padding:
+        0;
+
+    box-sizing:
+        border-box;
+
+}
+
+
+html {
+
+    scroll-behavior:
+        smooth;
+
+}
+
+
+body {
+
+    min-height:
+        100vh;
+
+    background:
+        var(--bg);
+
+    color:
+        var(--text);
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+    font-size:
+        14px;
+
+    line-height:
+        1.5;
+
+}
+
+
+button,
+input,
+textarea,
+select {
+
+    font:
+        inherit;
+
+}
+
+
+button {
+
+    border:
+        0;
+
+    cursor:
+        pointer;
+
+}
+
+
+button:disabled {
+
+    opacity:
+        .5;
+
+    cursor:
+        not-allowed;
+
+}
+
+
+input,
+textarea,
+select {
+
+    outline:
+        none;
+
+}
+
+
+a {
+
+    color:
+        inherit;
+
+    text-decoration:
+        none;
+
+}
+
+
+/* =========================================================
+   03. APP
+   ========================================================= */
+
+#app {
+
+    min-height:
+        100vh;
+
+}
+
+
+/* =========================================================
+   04. SIDEBAR
+   ========================================================= */
+
+.sidebar {
+
+    position:
+        fixed;
+
+    left:
+        0;
+
+    top:
+        0;
+
+    bottom:
+        0;
+
+    width:
+        var(--sidebar-width);
+
+    background:
+        #ffffff;
+
+    border-right:
+        1px solid var(--border);
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    z-index:
+        1000;
+
+}
+
+
+/* =========================================================
+   05. LOGO
+   ========================================================= */
+
+.logo-area {
+
+    height:
+        var(--topbar-height);
+
+    padding:
+        0 20px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    border-bottom:
+        1px solid var(--border);
+
+}
+
+
+.logo-icon {
+
+    width:
+        34px;
+
+    height:
+        34px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    background:
+        var(--primary);
+
+    color:
+        white;
+
+    border-radius:
+        9px;
+
+    font-size:
+        10px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        -.3px;
+
+}
+
+
+.logo-area h1 {
+
+    font-size:
+        14px;
+
+    line-height:
+        1.1;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        -.3px;
+
+}
+
+
+.logo-area span {
+
+    display:
+        block;
+
+    color:
+        var(--muted);
+
+    font-size:
+        7px;
+
+    margin-top:
+        3px;
+
+}
+
+
+/* =========================================================
+   06. SIDEBAR NAVIGATION
+   ========================================================= */
+
+.sidebar-nav {
+
+    padding:
+        18px 11px;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        4px;
+
+}
+
+
+.nav-item {
+
+    width:
+        100%;
+
+    min-height:
+        39px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        11px;
+
+    padding:
+        0 12px;
+
+    border-radius:
+        8px;
+
+    background:
+        transparent;
+
+    color:
+        var(--text-light);
+
+    text-align:
+        left;
+
+    font-size:
+        10px;
+
+    font-weight:
+        600;
+
+    transition:
+        var(--transition);
+
+}
+
+
+.nav-item span {
+
+    width:
+        18px;
+
+    text-align:
+        center;
+
+    font-size:
+        12px;
+
+}
+
+
+.nav-item:hover {
+
+    background:
+        #f3f4f6;
+
+    color:
+        var(--text);
+
+}
+
+
+.nav-item.active {
+
+    background:
+        #111315;
+
+    color:
+        white;
+
+}
+
+
+.sidebar-bottom {
+
+    margin-top:
+        auto;
+
+    padding:
+        11px;
+
+    border-top:
+        1px solid var(--border);
+
+}
+
+
+/* =========================================================
+   07. MAIN CONTENT
+   ========================================================= */
+
+.main-content {
+
+    margin-left:
+        var(--sidebar-width);
+
+    min-height:
+        100vh;
+
+}
+
+
+/* =========================================================
+   08. TOP BAR
+   ========================================================= */
+
+.topbar {
+
+    position:
+        sticky;
+
+    top:
+        0;
+
+    height:
+        var(--topbar-height);
+
+    padding:
+        0 30px;
+
+    background:
+        rgba(246, 247, 249, .92);
+
+    backdrop-filter:
+        blur(12px);
+
+    border-bottom:
+        1px solid rgba(231, 233, 237, .8);
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    z-index:
+        900;
+
+}
+
+
+.menu-toggle {
+
+    display:
+        none;
+
+    width:
+        34px;
+
+    height:
+        34px;
+
+    background:
+        white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        8px;
+
+}
+
+
+.page-title-area {
+
+    flex:
+        1;
+
+}
+
+
+.eyebrow {
+
+    display:
+        inline-block;
+
+    color:
+        var(--muted);
+
+    font-size:
+        7px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        1.2px;
+
+}
+
+
+.page-title-area h2 {
+
+    margin-top:
+        2px;
+
+    font-size:
+        16px;
+
+    letter-spacing:
+        -.3px;
+
+}
+
+
+.topbar-actions {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+}
+
+
+.icon-btn {
+
+    width:
+        34px;
+
+    height:
+        34px;
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    background:
+        white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        8px;
+
+    color:
+        var(--text-light);
+
+    transition:
+        var(--transition);
+
+}
+
+
+.icon-btn:hover {
+
+    border-color:
+        #cfd2d7;
+
+    color:
+        var(--text);
+
+}
+
+
+.user-avatar {
+
+    width:
+        34px;
+
+    height:
+        34px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    background:
+        #111315;
+
+    color:
+        white;
+
+    border-radius:
+        50%;
+
+    font-size:
+        9px;
+
+    font-weight:
+        700;
+
+}
+
+
+/* =========================================================
+   09. PAGE SECTIONS
+   ========================================================= */
+
+.page-section {
+
+    display:
+        none;
+
+    padding:
+        30px;
+
+    max-width:
+        1500px;
+
+    margin:
+        0 auto;
+
+}
+
+
+.page-section.active {
+
+    display:
+        block;
+
+}
+
+
+/* =========================================================
+   10. WELCOME CARD
+   ========================================================= */
+
+.welcome-card {
+
+    position:
+        relative;
+
+    overflow:
+        hidden;
+
+    min-height:
+        245px;
+
+    padding:
+        34px;
+
+    background:
+        #111315;
+
+    color:
+        white;
+
+    border-radius:
+        16px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, .09);
+
+}
+
+
+.welcome-card::after {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    width:
+        260px;
+
+    height:
+        260px;
+
+    right:
+        -70px;
+
+    top:
+        -80px;
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    border-radius:
+        50%;
+
+}
+
+
+.welcome-card::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    width:
+        160px;
+
+    height:
+        160px;
+
+    right:
+        25px;
+
+    bottom:
+        -100px;
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    border-radius:
+        50%;
+
+}
+
+
+.welcome-card .eyebrow {
+
+    color:
+        #aeb3b9;
+
+}
+
+
+.welcome-card h1 {
+
+    margin:
+        8px 0 10px;
+
+    font-size:
+        clamp(28px, 4vw, 45px);
+
+    line-height:
+        1.05;
+
+    letter-spacing:
+        -1.8px;
+
+}
+
+
+.welcome-card p {
+
+    max-width:
+        430px;
+
+    color:
+        #aeb3b9;
+
+    font-size:
+        10px;
+
+}
+
+
+.welcome-actions {
+
+    margin-top:
+        20px;
+
+    display:
+        flex;
+
+    gap:
+        8px;
+
+}
+
+
+.welcome-card .primary-btn {
+
+    background:
+        white;
+
+    color:
+        #111315;
+
+}
+
+
+.welcome-card .secondary-btn {
+
+    background:
+        rgba(255,255,255,.08);
+
+    color:
+        white;
+
+    border-color:
+        rgba(255,255,255,.14);
+
+}
+
+
+.welcome-visual {
+
+    position:
+        relative;
+
+    width:
+        180px;
+
+    height:
+        180px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+}
+
+
+.orbit-card {
+
+    width:
+        120px;
+
+    height:
+        120px;
+
+    border:
+        1px solid rgba(255,255,255,.25);
+
+    border-radius:
+        50%;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    text-align:
+        center;
+
+    background:
+        rgba(255,255,255,.035);
+
+}
+
+
+.orbit-card span {
+
+    font-size:
+        7px;
+
+    color:
+        #aeb3b9;
+
+    letter-spacing:
+        1px;
+
+}
+
+
+.orbit-card strong {
+
+    font-size:
+        30px;
+
+    margin:
+        3px 0;
+
+}
+
+
+.orbit-card small {
+
+    color:
+        #aeb3b9;
+
+    font-size:
+        7px;
+
+}
+
+
+/* =========================================================
+   11. BUTTONS
+   ========================================================= */
+
+.primary-btn,
+.secondary-btn,
+.danger-btn {
+
+    min-height:
+        35px;
+
+    padding:
+        0 14px;
+
+    border-radius:
+        7px;
+
+    font-size:
+        9px;
+
+    font-weight:
+        700;
+
+    transition:
+        var(--transition);
+
+}
+
+
+.primary-btn {
+
+    background:
+        var(--primary);
+
+    color:
+        white;
+
+}
+
+
+.primary-btn:hover {
+
+    transform:
+        translateY(-1px);
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.12);
+
+}
+
+
+.secondary-btn {
+
+    background:
+        white;
+
+    color:
+        var(--text);
+
+    border:
+        1px solid var(--border);
+
+}
+
+
+.secondary-btn:hover {
+
+    background:
+        #f5f5f6;
+
+}
+
+
+.danger-btn {
+
+    background:
+        var(--danger);
+
+    color:
+        white;
+
+}
+
+
+.text-btn {
+
+    background:
+        transparent;
+
+    color:
+        var(--muted);
+
+    font-size:
+        8px;
+
+    font-weight:
+        700;
+
+}
+
+
+.text-btn:hover {
+
+    color:
+        var(--text);
+
+}
+
+
+/* =========================================================
+   12. STATS
+   ========================================================= */
+
+.stats-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap:
+        12px;
+
+    margin:
+        16px 0;
+
+}
+
+
+.stat-card {
+
+    padding:
+        17px;
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+
+.stat-icon {
+
+    width:
+        28px;
+
+    height:
+        28px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    margin-bottom:
+        10px;
+
+    border-radius:
+        7px;
+
+    background:
+        var(--primary-soft);
+
+    font-size:
+        11px;
+
+}
+
+
+.stat-card span {
+
+    display:
+        block;
+
+    color:
+        var(--muted);
+
+    font-size:
+        8px;
+
+}
+
+
+.stat-card strong {
+
+    display:
+        block;
+
+    margin-top:
+        3px;
+
+    font-size:
+        20px;
+
+}
+
+
+/* =========================================================
+   13. DASHBOARD GRID
+   ========================================================= */
+
+.dashboard-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        minmax(0, 1.7fr)
+        minmax(280px, 1fr);
+
+    gap:
+        12px;
+
+}
+
+
+.content-card {
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    box-shadow:
+        var(--shadow);
+
+    padding:
+        18px;
+
+}
+
+
+.content-card-header,
+.analytics-card-header {
+
+    display:
+        flex;
+
+    align-items:
+        flex-start;
+
+    justify-content:
+        space-between;
+
+    gap:
+        10px;
+
+    margin-bottom:
+        15px;
+
+}
+
+
+.content-card-header h3,
+.analytics-card-header h3 {
+
+    font-size:
+        11px;
+
+}
+
+
+.content-card-header p,
+.analytics-card-header p {
+
+    margin-top:
+        3px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        8px;
+
+}
+
+
+/* =========================================================
+   14. TASK LIST
+   ========================================================= */
+
+.task-list {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        7px;
+
+}
+
+
+.task-item {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    padding:
+        10px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        8px;
+
+    transition:
+        var(--transition);
+
+}
+
+
+.task-item:hover {
+
+    background:
+        #fafafa;
+
+}
+
+
+.task-check {
+
+    width:
+        20px;
+
+    height:
+        20px;
+
+    flex-shrink:
+        0;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        6px;
+
+    background:
+        white;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+}
+
+
+.task-item.completed .task-check {
+
+    background:
+        var(--success);
+
+    border-color:
+        var(--success);
+
+    color:
+        white;
+
+}
+
+
+.task-info {
+
+    min-width:
+        0;
+
+    flex:
+        1;
+
+}
+
+
+.task-info strong {
+
+    display:
+        block;
+
+    font-size:
+        9px;
+
+    white-space:
+        nowrap;
+
+    overflow:
+        hidden;
+
+    text-overflow:
+        ellipsis;
+
+}
+
+
+.task-info span {
+
+    display:
+        block;
+
+    color:
+        var(--muted);
+
+    font-size:
+        7px;
+
+}
+
+
+.task-duration {
+
+    color:
+        var(--muted);
+
+    font-size:
+        7px;
+
+}
+
+
+/* =========================================================
+   15. EMPTY STATE
+   ========================================================= */
+
+.empty-state {
+
+    min-height:
+        120px;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    color:
+        var(--muted);
+
+    text-align:
+        center;
+
+}
+
+
+.empty-state div {
+
+    width:
+        35px;
+
+    height:
+        35px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border-radius:
+        50%;
+
+    background:
+        var(--primary-soft);
+
+    margin-bottom:
+        8px;
+
+}
+
+
+.empty-state p {
+
+    font-size:
+        8px;
+
+}
+
+
+/* =========================================================
+   16. PROGRESS
+   ========================================================= */
+
+.dashboard-progress {
+
+    text-align:
+        center;
+
+    padding:
+        5px 0 15px;
+
+}
+
+
+.progress-circle {
+
+    width:
+        125px;
+
+    height:
+        125px;
+
+    margin:
+        0 auto 10px;
+
+    border-radius:
+        50%;
+
+    background:
+        conic-gradient(
+            #111315 0deg,
+            #111315 0deg,
+            #eceef1 0deg
+        );
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+}
+
+
+.progress-circle::after {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+}
+
+
+.progress-circle strong {
+
+    width:
+        95px;
+
+    height:
+        95px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    background:
+        white;
+
+    border-radius:
+        50%;
+
+    font-size:
+        18px;
+
+}
+
+
+.dashboard-progress p {
+
+    color:
+        var(--muted);
+
+    font-size:
+        8px;
+
+}
+
+
+/* =========================================================
+   17. MINI SUBJECT LIST
+   ========================================================= */
+
+.mini-subject-list {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        9px;
+
+}
+
+
+.mini-subject {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+}
+
+
+.mini-subject-name {
+
+    font-size:
+        8px;
+
+    font-weight:
+        600;
+
+}
+
+
+.mini-subject-value {
+
+    color:
+        var(--muted);
+
+    font-size:
+        7px;
+
+}
+
+
+/* =========================================================
+   18. SECTION HEADER
+   ========================================================= */
+
+.section-header {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        flex-end;
+
+    gap:
+        15px;
+
+    margin-bottom:
+        20px;
+
+}
+
+
+.section-header h2 {
+
+    margin-top:
+        3px;
+
+    font-size:
+        21px;
+
+    letter-spacing:
+        -.5px;
+
+}
+
+
+.section-header p {
+
+    margin-top:
+        4px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        9px;
+
+}
+
+
+.header-actions {
+
+    display:
+        flex;
+
+    gap:
+        7px;
+
+}
+
+
+/* =========================================================
+   19. SUBJECTS
+   ========================================================= */
+
+.subjects-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap:
+        12px;
+
+}
+
+
+.subject-card {
+
+    padding:
+        17px;
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    box-shadow:
+        var(--shadow);
+
+    transition:
+        var(--transition);
+
+}
+
+
+.subject-card:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.06);
+
+}
+
+
+.subject-card-header {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        8px;
+
+}
+
+
+.subject-card-icon {
+
+    width:
+        35px;
+
+    height:
+        35px;
+
+    border-radius:
+        9px;
+
+    background:
+        var(--primary-soft);
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    font-weight:
+        800;
+
+    font-size:
+        10px;
+
+}
+
+
+.subject-card h3 {
+
+    margin-top:
+        13px;
+
+    font-size:
+        11px;
+
+}
+
+
+.subject-card p {
+
+    margin-top:
+        4px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        8px;
+
+}
+
+
+.subject-progress {
+
+    margin-top:
+        15px;
+
+}
+
+
+.subject-progress-top {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    margin-bottom:
+        5px;
+
+    font-size:
+        7px;
+
+    color:
+        var(--muted);
+
+}
+
+
+.progress-track {
+
+    width:
+        100%;
+
+    height:
+        5px;
+
+    overflow:
+        hidden;
+
+    border-radius:
+        10px;
+
+    background:
+        #eceef1;
+
+}
+
+
+.progress-fill {
+
+    height:
+        100%;
+
+    width:
+        0;
+
+    border-radius:
+        inherit;
+
+    background:
+        #111315;
+
+    transition:
+        width .4s ease;
+
+}
+
+
+.subject-card-actions {
+
+    display:
+        flex;
+
+    gap:
+        6px;
+
+    margin-top:
+        14px;
+
+}
+
+
+.subject-card-actions button {
+
+    flex:
+        1;
+
+    height:
+        30px;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        white;
+
+    border-radius:
+        6px;
+
+    font-size:
+        7px;
+
+    font-weight:
+        700;
+
+}
+
+
+/* =========================================================
+   20. PDF MATERIALS
+   ========================================================= */
+
+.pdf-drop-zone {
+
+    padding:
+        40px 20px;
+
+    border:
+        1.5px dashed #d7d9de;
+
+    border-radius:
+        var(--radius);
+
+    text-align:
+        center;
+
+    background:
+        #fbfbfc;
+
+    transition:
+        var(--transition);
+
+}
+
+
+.pdf-drop-zone.dragging {
+
+    border-color:
+        var(--primary);
+
+    background:
+        #f1f2f4;
+
+}
+
+
+.upload-icon {
+
+    width:
+        45px;
+
+    height:
+        45px;
+
+    margin:
+        0 auto 12px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    background:
+        var(--primary-soft);
+
+    border-radius:
+        50%;
+
+    font-size:
+        17px;
+
+}
+
+
+.pdf-drop-zone h3 {
+
+    font-size:
+        12px;
+
+}
+
+
+.pdf-drop-zone p {
+
+    margin:
+        5px 0 13px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        8px;
+
+}
+
+
+.filter-row {
+
+    display:
+        flex;
+
+    gap:
+        8px;
+
+    margin:
+        15px 0;
+
+}
+
+
+.filter-row input,
+.filter-row select {
+
+    height:
+        35px;
+
+    padding:
+        0 10px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        7px;
+
+    background:
+        white;
+
+    font-size:
+        8px;
+
+}
+
+
+.filter-row input {
+
+    flex:
+        1;
+
+}
+
+
+.materials-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap:
+        12px;
+
+}
+
+
+.material-card {
+
+    background:
+        white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    padding:
+        15px;
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+
+.material-icon {
+
+    width:
+        35px;
+
+    height:
+        35px;
+
+    background:
+        var(--danger-soft);
+
+    color:
+        var(--danger);
+
+    border-radius:
+        8px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    font-size:
+        9px;
+
+    font-weight:
+        800;
+
+}
+
+
+.material-card h3 {
+
+    margin-top:
+        12px;
+
+    font-size:
+        10px;
+
+}
+
+
+.material-card p {
+
+    margin-top:
+        4px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        7px;
+
+}
+
+
+.material-actions {
+
+    display:
+        flex;
+
+    gap:
+        5px;
+
+    margin-top:
+        12px;
+
+}
+
+
+.material-actions button {
+
+    flex:
+        1;
+
+    min-height:
+        28px;
+
+    background:
+        white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        6px;
+
+    font-size:
+        7px;
+
+    font-weight:
+        700;
+
+}
+
+
+/* =========================================================
+   21. PLANNER
+   ========================================================= */
+
+.planner-controls {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    margin-bottom:
+        14px;
+
+}
+
+
+.planner-controls strong {
+
+    min-width:
+        120px;
+
+    text-align:
+        center;
+
+    font-size:
+        10px;
+
+}
+
+
+.planner-controls select {
+
+    margin-left:
+        auto;
+
+    height:
+        34px;
+
+    padding:
+        0 10px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        7px;
+
+    background:
+        white;
+
+    font-size:
+        8px;
+
+}
+
+
+.daily-progress-card {
+
+    background:
+        white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    padding:
+        15px 17px;
+
+    margin-bottom:
+        14px;
+
+}
+
+
+.daily-progress-card > div:first-child {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    margin-bottom:
+        8px;
+
+}
+
+
+.daily-progress-card span {
+
+    font-size:
+        7px;
+
+    font-weight:
+        800;
+
+    color:
+        var(--muted);
+
+    letter-spacing:
+        .8px;
+
+}
+
+
+.daily-progress-card strong {
+
+    font-size:
+        9px;
+
+}
+
+
+.large-progress {
+
+    width:
+        100%;
+
+    height:
+        7px;
+
+    border-radius:
+        10px;
+
+    overflow:
+        hidden;
+
+    background:
+        #eceef1;
+
+}
+
+
+.large-progress-fill {
+
+    width:
+        0%;
+
+    height:
+        100%;
+
+    border-radius:
+        inherit;
+
+    background:
+        #111315;
+
+    transition:
+        width .4s ease;
+
+}
+
+
+.planner-task-list {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        8px;
+
+}
+
+
+.planner-task {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+    padding:
+        14px;
+
+    background:
+        white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        9px;
+
+}
+
+
+.planner-task-check {
+
+    width:
+        23px;
+
+    height:
+        23px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        6px;
+
+    background:
+        white;
+
+}
+
+
+.planner-task.completed {
+
+    opacity:
+        .55;
+
+}
+
+
+.planner-task.completed
+.planner-task-title {
+
+    text-decoration:
+        line-through;
+
+}
+
+
+.planner-task-info {
+
+    flex:
+        1;
+
+}
+
+
+.planner-task-title {
+
+    font-size:
+        9px;
+
+    font-weight:
+        700;
+
+}
+
+
+.planner-task-meta {
+
+    display:
+        flex;
+
+    gap:
+        8px;
+
+    margin-top:
+        3px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        7px;
+
+}
+
+
+/* =========================================================
+   22. ANALYTICS
+   ========================================================= */
+
+.analytics-overview {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap:
+        12px;
+
+    margin-bottom:
+        12px;
+
+}
+
+
+.analytics-stat-card {
+
+    background:
+        white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    padding:
+        16px;
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+
+.analytics-stat-icon {
+
+    width:
+        30px;
+
+    height:
+        30px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border-radius:
+        7px;
+
+    background:
+        var(--primary-soft);
+
+    margin-bottom:
+        10px;
+
+}
+
+
+.analytics-stat-card span {
+
+    display:
+        block;
+
+    color:
+        var(--muted);
+
+    font-size:
+        7px;
+
+}
+
+
+.analytics-stat-card strong {
+
+    display:
+        block;
+
+    margin-top:
+        3px;
+
+    font-size:
+        19px;
+
+}
+
+
+.analytics-card {
+
+    background:
+        white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    padding:
+        18px;
+
+    margin-bottom:
+        12px;
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+
+.analytics-card-header > strong {
+
+    font-size:
+        20px;
+
+}
+
+
+.chart-container {
+
+    position:
+        relative;
+
+    width:
+        100%;
+
+    height:
+        270px;
+
+}
+
+
+.subject-progress-list {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        13px;
+
+}
+
+
+.subject-progress-row {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        180px 1fr 40px;
+
+    gap:
+        10px;
+
+    align-items:
+        center;
+
+}
+
+
+.subject-progress-row span {
+
+    font-size:
+        8px;
+
+}
+
+
+.subject-progress-row strong {
+
+    font-size:
+        8px;
+
+    text-align:
+        right;
+
+}
+
+
+.study-insights {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap:
+        9px;
+
+}
+
+
+.insight-card {
+
+    padding:
+        13px;
+
+    background:
+        #fafafa;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        8px;
+
+}
+
+
+.insight-card strong {
+
+    display:
+        block;
+
+    font-size:
+        9px;
+
+    margin-bottom:
+        4px;
+
+}
+
+
+.insight-card p {
+
+    color:
+        var(--muted);
+
+    font-size:
+        7px;
+
+}
+
+
+/* =========================================================
+   23. EXAM MODE
+   ========================================================= */
+
+.exam-section {
+
+    margin-top:
+        0;
+
+}
+
+
+.exam-header {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        flex-end;
+
+    margin-bottom:
+        20px;
+
+}
+
+
+.exam-header h2 {
+
+    font-size:
+        21px;
+
+    margin-top:
+        4px;
+
+}
+
+
+.exam-header p {
+
+    margin-top:
+        4px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        9px;
+
+}
+
+
+/* =========================================================
+   24. EXAM FORM
+   ========================================================= */
+
+.exam-form {
+
+    background:
+        white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    padding:
+        20px;
+
+    margin-bottom:
+        15px;
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+
+.exam-field {
+
+    margin-bottom:
+        14px;
+
+}
+
+
+.exam-field label {
+
+    display:
+        block;
+
+    margin-bottom:
+        6px;
+
+    font-size:
+        8px;
+
+    font-weight:
+        700;
+
+}
+
+
+.exam-field input,
+.exam-field select {
+
+    width:
+        100%;
+
+    height:
+        38px;
+
+    padding:
+        0 10px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        7px;
+
+    background:
+        white;
+
+    color:
+        var(--text);
+
+    font-size:
+        9px;
+
+}
+
+
+.exam-subjects {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap:
+        8px;
+
+}
+
+
+.exam-subject-option {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+
+    padding:
+        10px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        7px;
+
+    cursor:
+        pointer;
+
+    font-size:
+        8px;
+
+    transition:
+        var(--transition);
+
+}
+
+
+.exam-subject-option:hover {
+
+    background:
+        #fafafa;
+
+    border-color:
+        #cfd2d7;
+
+}
+
+
+/* =========================================================
+   25. ACTIVE EXAM CARD
+   ========================================================= */
+
+.active-exam {
+
+    margin-bottom:
+        15px;
+
+}
+
+
+.exam-card {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        20px;
+
+    padding:
+        22px;
+
+    background:
+        #111315;
+
+    color:
+        white;
+
+    border-radius:
+        14px;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.09);
+
+}
+
+
+.exam-card-left span {
+
+    color:
+        #9ca1a7;
+
+    font-size:
+        7px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        1px;
+
+}
+
+
+.exam-card-left h2 {
+
+    margin:
+        6px 0;
+
+    font-size:
+        16px;
+
+}
+
+
+.exam-card-left p {
+
+    color:
+        #aeb3b9;
+
+    font-size:
+        8px;
+
+}
+
+
+.exam-countdown {
+
+    width:
+        90px;
+
+    height:
+        90px;
+
+    flex-shrink:
+        0;
+
+    border:
+        1px solid rgba(255,255,255,.3);
+
+    border-radius:
+        50%;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+}
+
+
+.exam-countdown strong {
+
+    font-size:
+        25px;
+
+    line-height:
+        1;
+
+}
+
+
+.exam-countdown span {
+
+    margin-top:
+        4px;
+
+    color:
+        #aeb3b9;
+
+    font-size:
+        7px;
+
+    font-weight:
+        800;
+
+}
+
+
+/* =========================================================
+   26. EXAM TASKS
+   ========================================================= */
+
+.exam-tasks {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        8px;
+
+}
+
+
+.exam-task-card {
+
+    display:
+        flex;
+
+    align-items:
+        flex-start;
+
+    gap:
+        12px;
+
+    padding:
+        14px;
+
+    background:
+        white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        9px;
+
+    box-shadow:
+        var(--shadow);
+
+    transition:
+        var(--transition);
+
+}
+
+
+.exam-task-card:hover {
+
+    transform:
+        translateY(-1px);
+
+}
+
+
+.exam-task-check {
+
+    width:
+        23px;
+
+    height:
+        23px;
+
+    flex-shrink:
+        0;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    background:
+        white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        6px;
+
+    font-size:
+        10px;
+
+}
+
+
+.exam-task-main {
+
+    flex:
+        1;
+
+}
+
+
+.exam-task-title {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    flex-wrap:
+        wrap;
+
+    gap:
+        8px;
+
+}
+
+
+.exam-task-title h3 {
+
+    font-size:
+        10px;
+
+}
+
+
+.exam-task-main p {
+
+    margin:
+        4px 0;
+
+    color:
+        var(--muted);
+
+    font-size:
+        8px;
+
+}
+
+
+.exam-task-meta {
+
+    display:
+        flex;
+
+    flex-wrap:
+        wrap;
+
+    gap:
+        9px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        7px;
+
+}
+
+
+.exam-priority {
+
+    padding:
+        3px 6px;
+
+    border-radius:
+        5px;
+
+    font-size:
+        6px;
+
+    font-weight:
+        800;
+
+}
+
+
+.exam-priority.low {
+
+    background:
+        var(--success-soft);
+
+    color:
+        var(--success);
+
+}
+
+
+.exam-priority.medium {
+
+    background:
+        var(--warning-soft);
+
+    color:
+        var(--warning);
+
+}
+
+
+.exam-priority.high {
+
+    background:
+        var(--danger-soft);
+
+    color:
+        var(--danger);
+
+}
+
+
+.exam-priority.critical {
+
+    background:
+        var(--purple-soft);
+
+    color:
+        var(--purple);
+
+}
+
+
+.exam-task-card.completed {
+
+    opacity:
+        .5;
+
+}
+
+
+.exam-task-card.completed
+.exam-task-title h3 {
+
+    text-decoration:
+        line-through;
+
+}
+
+
+/* =========================================================
+   27. EXAM EMPTY STATE
+   ========================================================= */
+
+.exam-empty {
+
+    padding:
+        45px 20px;
+
+    background:
+        white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    text-align:
+        center;
+
+}
+
+
+.exam-empty > div {
+
+    font-size:
+        30px;
+
+    margin-bottom:
+        8px;
+
+}
+
+
+.exam-empty h3 {
+
+    font-size:
+        12px;
+
+}
+
+
+.exam-empty p {
+
+    margin-top:
+        4px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        8px;
+
+}
+
+
+/* =========================================================
+   28. MODALS
+   ========================================================= */
+
+.modal-overlay {
+
+    position:
+        fixed;
+
+    inset:
+        0;
+
+    z-index:
+        2000;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    padding:
+        20px;
+
+    background:
+        rgba(10, 12, 14, .48);
+
+    backdrop-filter:
+        blur(5px);
+
+}
+
+
+.modal-overlay[hidden] {
+
+    display:
+        none;
+
+}
+
+
+.modal {
+
+    position:
+        relative;
+
+    width:
+        min(480px, 100%);
+
+    max-height:
+        90vh;
+
+    overflow-y:
+        auto;
+
+    background:
+        white;
+
+    border-radius:
+        14px;
+
+    padding:
+        25px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.18);
+
+}
+
+
+.large-modal {
+
+    width:
+        min(760px, 100%);
+
+}
+
+
+.small-modal {
+
+    width:
+        min(390px, 100%);
+
+}
+
+
+.modal-close {
+
+    position:
+        absolute;
+
+    right:
+        15px;
+
+    top:
+        15px;
+
+    width:
+        30px;
+
+    height:
+        30px;
+
+    background:
+        #f4f5f6;
+
+    border-radius:
+        7px;
+
+    font-size:
+        17px;
+
+    color:
+        var(--muted);
+
+}
+
+
+.modal h2 {
+
+    margin-top:
+        5px;
+
+    font-size:
+        18px;
+
+}
+
+
+.modal > p {
+
+    margin:
+        5px 0 20px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        9px;
+
+}
+
+
+/* =========================================================
+   29. FORM
+   ========================================================= */
+
+.form-group {
+
+    margin-bottom:
+        14px;
+
+}
+
+
+.form-group label {
+
+    display:
+        block;
+
+    margin-bottom:
+        6px;
+
+    font-size:
+        8px;
+
+    font-weight:
+        700;
+
+}
+
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+
+    width:
+        100%;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        7px;
+
+    background:
+        white;
+
+    color:
+        var(--text);
+
+    font-size:
+        9px;
+
+}
+
+
+.form-group input,
+.form-group select {
+
+    height:
+        38px;
+
+    padding:
+        0 10px;
+
+}
+
+
+.form-group textarea {
+
+    min-height:
+        90px;
+
+    resize:
+        vertical;
+
+    padding:
+        10px;
+
+}
+
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+
+    border-color:
+        #9da2a9;
+
+    box-shadow:
+        0 0 0 3px rgba(0,0,0,.035);
+
+}
+
+
+/* =========================================================
+   30. MODAL ACTIONS
+   ========================================================= */
+
+.modal-actions {
+
+    display:
+        flex;
+
+    justify-content:
+        flex-end;
+
+    gap:
+        7px;
+
+    margin-top:
+        20px;
+
+}
+
+
+/* =========================================================
+   31. AI MATERIAL TABS
+   ========================================================= */
+
+.material-ai-tabs {
+
+    display:
+        flex;
+
+    gap:
+        5px;
+
+    padding-bottom:
+        12px;
+
+    margin-bottom:
+        15px;
+
+    border-bottom:
+        1px solid var(--border);
+
+}
+
+
+.ai-tab {
+
+    padding:
+        8px 10px;
+
+    border-radius:
+        6px;
+
+    background:
+        transparent;
+
+    color:
+        var(--muted);
+
+    font-size:
+        8px;
+
+    font-weight:
+        700;
+
+}
+
+
+.ai-tab:hover {
+
+    background:
+        #f5f5f6;
+
+}
+
+
+.ai-tab.active {
+
+    background:
+        #111315;
+
+    color:
+        white;
+
+}
+
+
+.ai-tab-content {
+
+    display:
+        none;
+
+    font-size:
+        9px;
+
+    line-height:
+        1.7;
+
+}
+
+
+.ai-tab-content.active {
+
+    display:
+        block;
+
+}
+
+
+/* =========================================================
+   32. AI SUMMARY
+   ========================================================= */
+
+.ai-summary {
+
+    padding:
+        15px;
+
+    background:
+        #fafafa;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        8px;
+
+}
+
+
+.ai-topic {
+
+    display:
+        flex;
+
+    align-items:
+        flex-start;
+
+    gap:
+        9px;
+
+    padding:
+        11px;
+
+    border-bottom:
+        1px solid var(--border);
+
+}
+
+
+.ai-topic:last-child {
+
+    border-bottom:
+        0;
+
+}
+
+
+.ai-topic-number {
+
+    width:
+        22px;
+
+    height:
+        22px;
+
+    flex-shrink:
+        0;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    background:
+        var(--primary-soft);
+
+    border-radius:
+        6px;
+
+    font-size:
+        7px;
+
+    font-weight:
+        800;
+
+}
+
+
+/* =========================================================
+   33. MCQ
+   ========================================================= */
+
+.mcq-card {
+
+    padding:
+        14px;
+
+    margin-bottom:
+        9px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        8px;
+
+}
+
+
+.mcq-question {
+
+    font-weight:
+        700;
+
+    font-size:
+        9px;
+
+    margin-bottom:
+        9px;
+
+}
+
+
+.mcq-option {
+
+    display:
+        block;
+
+    padding:
+        7px 9px;
+
+    margin-top:
+        5px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        6px;
+
+    font-size:
+        8px;
+
+    cursor:
+        pointer;
+
+}
+
+
+.mcq-option:hover {
+
+    background:
+        #fafafa;
+
+}
+
+
+.mcq-option.correct {
+
+    border-color:
+        var(--success);
+
+    background:
+        var(--success-soft);
+
+}
+
+
+.mcq-option.wrong {
+
+    border-color:
+        var(--danger);
+
+    background:
+        var(--danger-soft);
+
+}
+
+
+/* =========================================================
+   34. FLASHCARDS
+   ========================================================= */
+
+.flashcard-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap:
+        9px;
+
+}
+
+
+.flashcard {
+
+    min-height:
+        150px;
+
+    padding:
+        18px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    text-align:
+        center;
+
+    background:
+        #fafafa;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        9px;
+
+    cursor:
+        pointer;
+
+}
+
+
+.flashcard strong {
+
+    font-size:
+        10px;
+
+}
+
+
+/* =========================================================
+   35. TOAST
+   ========================================================= */
+
+.toast {
+
+    position:
+        fixed;
+
+    right:
+        20px;
+
+    bottom:
+        20px;
+
+    z-index:
+        3000;
+
+    min-width:
+        210px;
+
+    max-width:
+        350px;
+
+    padding:
+        11px 14px;
+
+    background:
+        #111315;
+
+    color:
+        white;
+
+    border-radius:
+        8px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.15);
+
+    font-size:
+        8px;
+
+    opacity:
+        0;
+
+    transform:
+        translateY(10px);
+
+    pointer-events:
+        none;
+
+    transition:
+        .25s ease;
+
+}
+
+
+.toast.show {
+
+    opacity:
+        1;
+
+    transform:
+        translateY(0);
+
+}
+
+
+/* =========================================================
+   36. SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+
+    width:
+        6px;
+
+    height:
+        6px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+    background:
+        transparent;
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background:
+        #d1d4d8;
+
+    border-radius:
+        10px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+
+    background:
+        #b6bac0;
+
+}
+
+
+/* =========================================================
+   37. SELECTION
+   ========================================================= */
+
+::selection {
+
+    background:
+        #111315;
+
+    color:
+        white;
+
+}
+
+
+/* =========================================================
+   38. RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+    :root {
+
+        --sidebar-width:
+            205px;
+
+    }
+
+
+    .page-section {
+
+        padding:
+            25px;
+
+    }
+
+
+    .stats-grid,
+    .analytics-overview {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .subjects-grid,
+    .materials-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .dashboard-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .study-insights {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+/* =========================================================
+   39. RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+    :root {
+
+        --sidebar-width:
+            0px;
+
+    }
+
+
+    .sidebar {
+
+        width:
+            245px;
+
+        transform:
+            translateX(-100%);
+
+        transition:
+            transform .25s ease;
+
+        box-shadow:
+            10px 0 30px rgba(0,0,0,.08);
+
+    }
+
+
+    .sidebar.open {
+
+        transform:
+            translateX(0);
+
+    }
+
+
+    .main-content {
+
+        margin-left:
+            0;
+
+    }
+
+
+    .topbar {
+
+        padding:
+            0 15px;
+
+    }
+
+
+    .menu-toggle {
+
+        display:
+            inline-flex;
+
+        align-items:
+            center;
+
+        justify-content:
+            center;
+
+        margin-right:
+            10px;
+
+    }
+
+
+    .page-title-area h2 {
+
+        font-size:
+            13px;
+
+    }
+
+
+    .page-section {
+
+        padding:
+            18px 14px;
+
+    }
+
+
+    .welcome-card {
+
+        min-height:
+            300px;
+
+        padding:
+            25px;
+
+    }
+
+
+    .welcome-visual {
+
+        display:
+            none;
+
+    }
+
+
+    .welcome-card h1 {
+
+        font-size:
+            31px;
+
+    }
+
+
+    .stats-grid,
+    .analytics-overview {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .subjects-grid,
+    .materials-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .section-header,
+    .exam-header {
+
+        align-items:
+            flex-start;
+
+        flex-direction:
+            column;
+
+    }
+
+
+    .section-header .primary-btn,
+    .exam-header .primary-btn {
+
+        width:
+            100%;
+
+    }
+
+
+    .header-actions {
+
+        width:
+            100%;
+
+    }
+
+
+    .header-actions button {
+
+        flex:
+            1;
+
+    }
+
+
+    .exam-subjects {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .exam-card {
+
+        flex-direction:
+            column;
+
+        align-items:
+            flex-start;
+
+    }
+
+
+    .exam-countdown {
+
+        width:
+            75px;
+
+        height:
+            75px;
+
+    }
+
+
+    .study-insights {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .subject-progress-row {
+
+        grid-template-columns:
+            110px 1fr 35px;
+
+    }
+
+}
+
+
+/* =========================================================
+   40. RESPONSIVE — SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .stats-grid,
+    .analytics-overview {
+
+        grid-template-columns:
+            1fr 1fr;
+
+        gap:
+            7px;
+
+    }
+
+
+    .stat-card,
+    .analytics-stat-card {
+
+        padding:
+            12px;
+
+    }
+
+
+    .stat-card strong,
+    .analytics-stat-card strong {
+
+        font-size:
+            16px;
+
+    }
+
+
+    .welcome-actions {
+
+        flex-direction:
+            column;
+
+    }
+
+
+    .welcome-actions button {
+
+        width:
+            100%;
+
+    }
+
+
+    .planner-controls {
+
+        flex-wrap:
+            wrap;
+
+    }
+
+
+    .planner-controls select {
+
+        width:
+            100%;
+
+        margin-left:
+            0;
+
+    }
+
+
+    .filter-row {
+
+        flex-direction:
+            column;
+
+    }
+
+
+    .exam-subjects {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .material-ai-tabs {
+
+        overflow-x:
+            auto;
+
+    }
+
+
+    .flashcard-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .modal {
+
+        padding:
+            20px;
+
+    }
+
+}

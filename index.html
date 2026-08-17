@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Study Helper AI</title>
+
+    <meta
+        name="description"
+        content="AI-powered study planning and exam preparation assistant"
+    >
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <!-- Chart.js - Phase 12 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     APP CONTAINER
+===================================================== -->
+
+<div id="app">
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside
+        id="sidebar"
+        class="sidebar"
+    >
+
+        <!-- LOGO -->
+
+        <div class="logo-area">
+
+            <div class="logo-icon">
+                SP
+            </div>
+
+            <div>
+
+                <h1>
+                    StudyPilot
+                </h1>
+
+                <span>
+                    AI Study Assistant
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="sidebar-nav">
+
+
+            <button
+                class="nav-item active"
+                data-page="dashboard"
+                id="dashboardNav"
+            >
+
+                <span>
+                    ◈
+                </span>
+
+                Dashboard
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="subjects"
+                id="subjectsNav"
+            >
+
+                <span>
+                    ▦
+                </span>
+
+                Subjects
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="materials"
+                id="materialsNav"
+            >
+
+                <span>
+                    ◫
+                </span>
+
+                Study Materials
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="planner"
+                id="plannerNav"
+            >
+
+                <span>
+                    ✓
+                </span>
+
+                Study Planner
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="analytics"
+                id="analyticsNav"
+            >
+
+                <span>
+                    ◒
+                </span>
+
+                Analytics
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="exam"
+                id="examNav"
+            >
+
+                <span>
+                    🎓
+                </span>
+
+                Exam Mode
+
+            </button>
+
+
+        </nav>
+
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+            <button
+                class="nav-item"
+                id="settingsNav"
+            >
+
+                <span>
+                    ⚙
+                </span>
+
+                Settings
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                id="logoutBtn"
+            >
+
+                <span>
+                    ↪
+                </span>
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =============================================
+             TOP BAR
+        ============================================== -->
+
+        <header class="topbar">
+
+            <button
+                id="menuToggle"
+                class="menu-toggle"
+                aria-label="Open menu"
+            >
+                ☰
+            </button>
+
+
+            <div class="page-title-area">
+
+                <span
+                    class="eyebrow"
+                    id="pageEyebrow"
+                >
+                    STUDY DASHBOARD
+                </span>
+
+                <h2
+                    id="pageTitle"
+                >
+                    Good Morning 👋
+                </h2>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+
+                <button
+                    id="notificationBtn"
+                    class="icon-btn"
+                    title="Notifications"
+                >
+                    ♢
+                </button>
+
+
+                <div
+                    id="userAvatar"
+                    class="user-avatar"
+                >
+                    U
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             DASHBOARD PAGE
+        ================================================== -->
+
+        <section
+            id="dashboardSection"
+            class="page-section active"
+        >
+
+
+            <!-- WELCOME -->
+
+            <div class="welcome-card">
+
+                <div>
+
+                    <span class="eyebrow">
+                        YOUR STUDY SPACE
+                    </span>
+
+                    <h1>
+                        Study smarter.
+                        <br>
+                        Not harder.
+                    </h1>
+
+                    <p>
+                        Your AI-powered study
+                        companion helps you
+                        plan, learn and revise.
+                    </p>
+
+
+                    <div
+                        class="welcome-actions"
+                    >
+
+                        <button
+                            class="primary-btn"
+                            id="dashboardAddSubjectBtn"
+                        >
+                            + Add Subject
+                        </button>
+
+
+                        <button
+                            class="secondary-btn"
+                            id="dashboardPlannerBtn"
+                        >
+                            Open Planner
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="welcome-visual">
+
+                    <div class="orbit-card">
+
+                        <span>
+                            TODAY
+                        </span>
+
+                        <strong>
+                            <span
+                                id="todayTaskCount"
+                            >
+                                0
+                            </span>
+                        </strong>
+
+                        <small>
+                            tasks
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- QUICK STATS -->
+
+            <div
+                class="stats-grid"
+            >
+
+
+                <div
+                    class="stat-card"
+                >
+
+                    <div
+                        class="stat-icon"
+                    >
+                        📚
+                    </div>
+
+                    <span>
+                        Subjects
+                    </span>
+
+                    <strong
+                        id="dashboardSubjects"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="stat-card"
+                >
+
+                    <div
+                        class="stat-icon"
+                    >
+                        ✓
+                    </div>
+
+                    <span>
+                        Completed
+                    </span>
+
+                    <strong
+                        id="dashboardCompleted"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="stat-card"
+                >
+
+                    <div
+                        class="stat-icon"
+                    >
+                        ⏱
+                    </div>
+
+                    <span>
+                        Study Hours
+                    </span>
+
+                    <strong
+                        id="dashboardHours"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="stat-card"
+                >
+
+                    <div
+                        class="stat-icon"
+                    >
+                        🔥
+                    </div>
+
+                    <span>
+                        Streak
+                    </span>
+
+                    <strong
+                        id="dashboardStreak"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- TODAY'S TASKS -->
+
+            <div
+                class="dashboard-grid"
+            >
+
+
+                <div
+                    class="content-card"
+                >
+
+                    <div
+                        class="content-card-header"
+                    >
+
+                        <div>
+
+                            <h3>
+                                Today's Study Tasks
+                            </h3>
+
+                            <p>
+                                Stay focused on
+                                what matters today.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            class="text-btn"
+                            id="viewAllTasksBtn"
+                        >
+                            View all →
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="dashboardTasks"
+                        class="task-list"
+                    >
+
+                        <div
+                            class="empty-state"
+                        >
+
+                            <div>
+                                ✓
+                            </div>
+
+                            <p>
+                                No tasks for today.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PROGRESS -->
+
+                <div
+                    class="content-card"
+                >
+
+                    <div
+                        class="content-card-header"
+                    >
+
+                        <div>
+
+                            <h3>
+                                Your Progress
+                            </h3>
+
+                            <p>
+                                Overall study progress.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="dashboard-progress"
+                    >
+
+                        <div
+                            class="progress-circle"
+                        >
+
+                            <strong
+                                id="dashboardProgress"
+                            >
+                                0%
+                            </strong>
+
+                        </div>
+
+
+                        <p>
+                            Keep going!
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        id="dashboardSubjectMiniList"
+                        class="mini-subject-list"
+                    ></div>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             SUBJECTS PAGE
+        ================================================== -->
+
+        <section
+            id="subjectsSection"
+            class="page-section"
+        >
+
+
+            <div
+                class="section-header"
+            >
+
+                <div>
+
+                    <span class="eyebrow">
+                        ORGANIZE
+                    </span>
+
+                    <h2>
+                        My Subjects
+                    </h2>
+
+                    <p>
+                        Manage your subjects
+                        and study goals.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="primary-btn"
+                    id="addSubjectBtn"
+                >
+                    + Add Subject
+                </button>
+
+            </div>
+
+
+            <div
+                id="subjectsGrid"
+                class="subjects-grid"
+            >
+
+                <!-- Subject cards inserted by JS -->
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             MATERIALS PAGE
+        ================================================== -->
+
+        <section
+            id="materialsSection"
+            class="page-section"
+        >
+
+
+            <div
+                class="section-header"
+            >
+
+                <div>
+
+                    <span class="eyebrow">
+                        KNOWLEDGE BASE
+                    </span>
+
+                    <h2>
+                        Study Materials
+                    </h2>
+
+                    <p>
+                        Upload PDFs and let AI
+                        turn them into useful
+                        study resources.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="primary-btn"
+                    id="uploadMaterialBtn"
+                >
+                    + Upload PDF
+                </button>
+
+            </div>
+
+
+            <!-- UPLOAD AREA -->
+
+            <div
+                id="pdfDropZone"
+                class="pdf-drop-zone"
+            >
+
+                <div
+                    class="upload-icon"
+                >
+                    ↑
+                </div>
+
+                <h3>
+                    Drop your PDF here
+                </h3>
+
+                <p>
+                    or click to choose a
+                    file from your computer
+                </p>
+
+
+                <button
+                    class="secondary-btn"
+                    id="choosePdfBtn"
+                >
+                    Choose PDF
+                </button>
+
+
+                <input
+                    type="file"
+                    id="pdfInput"
+                    accept=".pdf,application/pdf"
+                    hidden
+                >
+
+            </div>
+
+
+            <!-- MATERIAL FILTER -->
+
+            <div
+                class="filter-row"
+            >
+
+                <select
+                    id="materialSubjectFilter"
+                >
+
+                    <option value="">
+                        All Subjects
+                    </option>
+
+                </select>
+
+
+                <input
+                    type="search"
+                    id="materialSearch"
+                    placeholder="Search materials..."
+                >
+
+            </div>
+
+
+            <!-- MATERIAL LIST -->
+
+            <div
+                id="materialsGrid"
+                class="materials-grid"
+            >
+
+                <!-- Materials inserted by JS -->
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             STUDY PLANNER PAGE
+        ================================================== -->
+
+        <section
+            id="plannerSection"
+            class="page-section"
+        >
+
+
+            <div
+                class="section-header"
+            >
+
+                <div>
+
+                    <span class="eyebrow">
+                        PLAN
+                    </span>
+
+                    <h2>
+                        Study Planner
+                    </h2>
+
+                    <p>
+                        Turn your study materials
+                        into actionable tasks.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="header-actions"
+                >
+
+                    <button
+                        class="secondary-btn"
+                        id="plannerTodayBtn"
+                    >
+                        Today
+                    </button>
+
+
+                    <button
+                        class="primary-btn"
+                        id="addTaskBtn"
+                    >
+                        + Add Task
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PLANNER CONTROLS -->
+
+            <div
+                class="planner-controls"
+            >
+
+                <button
+                    id="previousDayBtn"
+                    class="icon-btn"
+                >
+                    ←
+                </button>
+
+
+                <strong
+                    id="plannerDate"
+                >
+                    Today
+                </strong>
+
+
+                <button
+                    id="nextDayBtn"
+                    class="icon-btn"
+                >
+                    →
+                </button>
+
+
+                <select
+                    id="plannerFilter"
+                >
+
+                    <option value="all">
+                        All Tasks
+                    </option>
+
+                    <option value="pending">
+                        Pending
+                    </option>
+
+                    <option value="completed">
+                        Completed
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- DAILY PROGRESS -->
+
+            <div
+                class="daily-progress-card"
+            >
+
+                <div>
+
+                    <span>
+                        DAILY PROGRESS
+                    </span>
+
+                    <strong
+                        id="dailyProgressText"
+                    >
+                        0 / 0
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="large-progress"
+                >
+
+                    <div
+                        id="dailyProgressBar"
+                        class="large-progress-fill"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TASK LIST -->
+
+            <div
+                id="plannerTaskList"
+                class="planner-task-list"
+            >
+
+                <!-- Tasks inserted by JS -->
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             ANALYTICS PAGE — PHASE 12
+        ================================================== -->
+
+        <section
+            id="analyticsSection"
+            class="page-section analytics-section"
+        >
+
+
+            <div
+                class="analytics-header"
+            >
+
+                <div>
+
+                    <span class="eyebrow">
+                        PERFORMANCE
+                    </span>
+
+                    <h2>
+                        Study Analytics
+                    </h2>
+
+                    <p>
+                        Understand your study
+                        progress and consistency.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="refreshAnalyticsBtn"
+                    class="secondary-btn"
+                >
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+
+            <!-- ANALYTICS OVERVIEW -->
+
+            <div
+                class="analytics-overview"
+            >
+
+
+                <div
+                    class="analytics-stat-card"
+                >
+
+                    <div
+                        class="analytics-stat-icon"
+                    >
+                        📚
+                    </div>
+
+                    <span>
+                        Completed Tasks
+                    </span>
+
+                    <strong
+                        id="completedTasksStat"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="analytics-stat-card"
+                >
+
+                    <div
+                        class="analytics-stat-icon"
+                    >
+                        ⏱️
+                    </div>
+
+                    <span>
+                        Study Hours
+                    </span>
+
+                    <strong
+                        id="studyHoursStat"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="analytics-stat-card"
+                >
+
+                    <div
+                        class="analytics-stat-icon"
+                    >
+                        🔥
+                    </div>
+
+                    <span>
+                        Current Streak
+                    </span>
+
+                    <strong
+                        id="streakStat"
+                    >
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="analytics-stat-card"
+                >
+
+                    <div
+                        class="analytics-stat-icon"
+                    >
+                        🎯
+                    </div>
+
+                    <span>
+                        Overall Progress
+                    </span>
+
+                    <strong
+                        id="overallProgressStat"
+                    >
+                        0%
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- OVERALL PROGRESS -->
+
+            <div
+                class="analytics-card"
+            >
+
+                <div
+                    class="analytics-card-header"
+                >
+
+                    <div>
+
+                        <h3>
+                            Overall Progress
+                        </h3>
+
+                        <p>
+                            Your completed study
+                            tasks.
+                        </p>
+
+                    </div>
+
+
+                    <strong
+                        id="overallProgressLarge"
+                    >
+                        0%
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="large-progress"
+                >
+
+                    <div
+                        id="overallProgressBar"
+                        class="large-progress-fill"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- WEEKLY CHART -->
+
+            <div
+                class="analytics-card"
+            >
+
+                <div
+                    class="analytics-card-header"
+                >
+
+                    <div>
+
+                        <h3>
+                            Weekly Study Activity
+                        </h3>
+
+                        <p>
+                            Minutes studied each day.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="chart-container"
+                >
+
+                    <canvas
+                        id="weeklyStudyChart"
+                    ></canvas>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SUBJECT PROGRESS -->
+
+            <div
+                class="analytics-card"
+            >
+
+                <div
+                    class="analytics-card-header"
+                >
+
+                    <div>
+
+                        <h3>
+                            Subject Progress
+                        </h3>
+
+                        <p>
+                            Track your performance
+                            across subjects.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="subjectProgressList"
+                    class="subject-progress-list"
+                ></div>
+
+            </div>
+
+
+
+            <!-- AI INSIGHTS -->
+
+            <div
+                class="analytics-card"
+            >
+
+                <div
+                    class="analytics-card-header"
+                >
+
+                    <div>
+
+                        <h3>
+                            ✦ Study Insights
+                        </h3>
+
+                        <p>
+                            Automatically generated
+                            from your activity.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="studyInsights"
+                    class="study-insights"
+                ></div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             EXAM MODE — PHASE 13
+        ================================================== -->
+
+        <section
+            id="examSection"
+            class="page-section exam-section"
+        >
+
+
+            <div
+                class="exam-header"
+            >
+
+                <div>
+
+                    <span class="eyebrow">
+                        EXAM MODE
+                    </span>
+
+                    <h2>
+                        AI Exam Preparation
+                    </h2>
+
+                    <p>
+                        Build a personalized
+                        preparation plan.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="newExamBtn"
+                    class="primary-btn"
+                >
+                    + New Exam
+                </button>
+
+            </div>
+
+
+
+            <!-- CREATE EXAM FORM -->
+
+            <div
+                id="examForm"
+                class="exam-form"
+                style="display:none;"
+            >
+
+
+                <div
+                    class="exam-field"
+                >
+
+                    <label>
+                        Exam Name
+                    </label>
+
+                    <input
+                        id="examName"
+                        type="text"
+                        placeholder="e.g. Semester Examination"
+                    >
+
+                </div>
+
+
+                <div
+                    class="exam-field"
+                >
+
+                    <label>
+                        Exam Date
+                    </label>
+
+                    <input
+                        id="examDate"
+                        type="date"
+                    >
+
+                </div>
+
+
+                <div
+                    class="exam-field"
+                >
+
+                    <label>
+                        Daily Study Time
+                    </label>
+
+                    <select
+                        id="examDailyMinutes"
+                    >
+
+                        <option value="60">
+                            1 Hour
+                        </option>
+
+                        <option value="90">
+                            1.5 Hours
+                        </option>
+
+                        <option value="120">
+                            2 Hours
+                        </option>
+
+                        <option value="180">
+                            3 Hours
+                        </option>
+
+                        <option value="240">
+                            4 Hours
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div
+                    class="exam-field"
+                >
+
+                    <label>
+                        Select Subjects
+                    </label>
+
+                    <div
+                        id="examSubjects"
+                        class="exam-subjects"
+                    ></div>
+
+                </div>
+
+
+                <button
+                    id="createExamBtn"
+                    class="primary-btn"
+                >
+                    Create Exam Plan
+                </button>
+
+
+            </div>
+
+
+
+            <!-- ACTIVE EXAM -->
+
+            <div
+                id="activeExam"
+                class="active-exam"
+            ></div>
+
+
+
+            <!-- EXAM TASKS -->
+
+            <div
+                id="examTasks"
+                class="exam-tasks"
+            ></div>
+
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================================
+     ADD SUBJECT MODAL
+===================================================== -->
+
+<div
+    id="subjectModal"
+    class="modal-overlay"
+    hidden
+>
+
+    <div
+        class="modal"
+    >
+
+        <button
+            class="modal-close"
+            id="closeSubjectModal"
+        >
+            ×
+        </button>
+
+
+        <span class="eyebrow">
+            NEW SUBJECT
+        </span>
+
+
+        <h2>
+            Add Subject
+        </h2>
+
+
+        <p>
+            Create a subject to organize
+            your study materials.
+        </p>
+
+
+        <form
+            id="subjectForm"
+        >
+
+
+            <div
+                class="form-group"
+            >
+
+                <label>
+                    Subject Name
+                </label>
+
+                <input
+                    id="subjectName"
+                    type="text"
+                    placeholder="e.g. Database Management System"
+                    required
+                >
+
+            </div>
+
+
+            <div
+                class="form-group"
+            >
+
+                <label>
+                    Description
+                </label>
+
+                <textarea
+                    id="subjectDescription"
+                    placeholder="Optional description..."
+                ></textarea>
+
+            </div>
+
+
+            <div
+                class="form-group"
+            >
+
+                <label>
+                    Target Hours
+                </label>
+
+                <input
+                    id="subjectTargetHours"
+                    type="number"
+                    min="1"
+                    value="20"
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="primary-btn"
+            >
+                Add Subject
+            </button>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     ADD TASK MODAL
+===================================================== -->
+
+<div
+    id="taskModal"
+    class="modal-overlay"
+    hidden
+>
+
+    <div
+        class="modal"
+    >
+
+        <button
+            class="modal-close"
+            id="closeTaskModal"
+        >
+            ×
+        </button>
+
+
+        <span class="eyebrow">
+            STUDY TASK
+        </span>
+
+
+        <h2>
+            Add Study Task
+        </h2>
+
+
+        <form
+            id="taskForm"
+        >
+
+
+            <div
+                class="form-group"
+            >
+
+                <label>
+                    Task Title
+                </label>
+
+                <input
+                    id="taskTitle"
+                    type="text"
+                    placeholder="e.g. Revise normalization"
+                    required
+                >
+
+            </div>
+
+
+            <div
+                class="form-group"
+            >
+
+                <label>
+                    Subject
+                </label>
+
+                <select
+                    id="taskSubject"
+                    required
+                >
+
+                    <option value="">
+                        Select subject
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div
+                class="form-group"
+            >
+
+                <label>
+                    Date
+                </label>
+
+                <input
+                    id="taskDate"
+                    type="date"
+                    required
+                >
+
+            </div>
+
+
+            <div
+                class="form-group"
+            >
+
+                <label>
+                    Duration
+                </label>
+
+                <select
+                    id="taskDuration"
+                >
+
+                    <option value="15">
+                        15 minutes
+                    </option>
+
+                    <option value="30">
+                        30 minutes
+                    </option>
+
+                    <option value="45">
+                        45 minutes
+                    </option>
+
+                    <option value="60">
+                        1 hour
+                    </option>
+
+                    <option value="90">
+                        1.5 hours
+                    </option>
+
+                    <option value="120">
+                        2 hours
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div
+                class="form-group"
+            >
+
+                <label>
+                    Task Type
+                </label>
+
+                <select
+                    id="taskType"
+                >
+
+                    <option value="Read">
+                        Read
+                    </option>
+
+                    <option value="Notes">
+                        Take Notes
+                    </option>
+
+                    <option value="MCQ">
+                        Solve MCQs
+                    </option>
+
+                    <option value="Revision">
+                        Revision
+                    </option>
+
+                    <option value="Practice">
+                        Practice Questions
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="primary-btn"
+            >
+                Create Task
+            </button>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     PDF DETAILS / AI MATERIAL MODAL
+===================================================== -->
+
+<div
+    id="materialModal"
+    class="modal-overlay"
+    hidden
+>
+
+    <div
+        class="modal large-modal"
+    >
+
+        <button
+            class="modal-close"
+            id="closeMaterialModal"
+        >
+            ×
+        </button>
+
+
+        <span class="eyebrow">
+            AI STUDY MATERIAL
+        </span>
+
+
+        <h2
+            id="materialModalTitle"
+        >
+            Material
+        </h2>
+
+
+        <div
+            class="material-ai-tabs"
+        >
+
+            <button
+                class="ai-tab active"
+                data-tab="summary"
+            >
+                Summary
+            </button>
+
+            <button
+                class="ai-tab"
+                data-tab="topics"
+            >
+                Important Topics
+            </button>
+
+            <button
+                class="ai-tab"
+                data-tab="mcq"
+            >
+                MCQs
+            </button>
+
+            <button
+                class="ai-tab"
+                data-tab="flashcards"
+            >
+                Flashcards
+            </button>
+
+        </div>
+
+
+        <div
+            id="materialSummaryTab"
+            class="ai-tab-content active"
+        >
+
+            <div
+                id="materialSummary"
+            >
+                AI summary will appear here.
+            </div>
+
+        </div>
+
+
+        <div
+            id="materialTopicsTab"
+            class="ai-tab-content"
+        >
+
+            <div
+                id="materialTopics"
+            ></div>
+
+        </div>
+
+
+        <div
+            id="materialMcqTab"
+            class="ai-tab-content"
+        >
+
+            <div
+                id="materialMcqs"
+            ></div>
+
+        </div>
+
+
+        <div
+            id="materialFlashcardsTab"
+            class="ai-tab-content"
+        >
+
+            <div
+                id="materialFlashcards"
+            ></div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+>
+    <span
+        id="toastMessage"
+    >
+        Done
+    </span>
+</div>
+
+
+
+<!-- =====================================================
+     CONFIRMATION MODAL
+===================================================== -->
+
+<div
+    id="confirmModal"
+    class="modal-overlay"
+    hidden
+>
+
+    <div
+        class="modal small-modal"
+    >
+
+        <h2
+            id="confirmTitle"
+        >
+            Are you sure?
+        </h2>
+
+
+        <p
+            id="confirmMessage"
+        >
+            This action cannot be undone.
+        </p>
+
+
+        <div
+            class="modal-actions"
+        >
+
+            <button
+                id="confirmCancelBtn"
+                class="secondary-btn"
+            >
+                Cancel
+            </button>
+
+
+            <button
+                id="confirmActionBtn"
+                class="danger-btn"
+            >
+                Confirm
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
